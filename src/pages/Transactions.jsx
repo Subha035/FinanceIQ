@@ -1,16 +1,13 @@
 import React, { useMemo, useState } from 'react';
-import { Plus, Search, SlidersHorizontal, X, Download } from 'lucide-react';
+import { Plus, Search, X, Download } from 'lucide-react';
 import useStore from '../store/useStore';
 import { exportToCSV, exportToJSON } from '../utils/helpers';
 import TransactionTable from '../components/transactions/TransactionTable';
 import TransactionModal from '../components/transactions/TransactionModal';
+import { ALL_CATEGORIES } from '../data/categories';
 import './Pages.css';
 
-const CATEGORIES = [
-  'all', 'Food & Dining', 'Transport', 'Shopping', 'Entertainment',
-  'Healthcare', 'Utilities', 'Rent', 'Education', 'Gym & Fitness',
-  'Salary', 'Freelance Income', 'Investment Return',
-];
+const CATEGORIES = ['all', ...ALL_CATEGORIES];
 
 export default function Transactions() {
   const { role, filters, setFilter, resetFilters, getFilteredTransactions, transactions } = useStore();

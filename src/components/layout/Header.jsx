@@ -1,10 +1,20 @@
 import React from 'react';
+import { useLocation } from 'react-router-dom';
 import { Menu, Sun, Moon, ChevronDown } from 'lucide-react';
 import useStore from '../../store/useStore';
 import './Header.css';
 
+const pageNames = {
+  '/': 'Dashboard',
+  '/transactions': 'Transactions',
+  '/budgets': 'Budgets',
+  '/goals': 'Savings Goals',
+  '/insights': 'Insights',
+};
+
 export default function Header({ onMenuToggle }) {
   const { role, setRole, darkMode, toggleDarkMode } = useStore();
+  const location = useLocation();
 
   return (
     <header className="header">
@@ -14,18 +24,20 @@ export default function Header({ onMenuToggle }) {
         </button>
         <div className="header-breadcrumb">
           <span>FinanceIQ</span>
+          <span className="breadcrumb-separator">/</span>
+          <strong>{pageNames[location.pathname] || 'Dashboard'}</strong>
         </div>
       </div>
 
       <div className="header-right">
-        {/* Role Switcher */}
         <div className="role-switcher">
           <span className={`role-dot ${role}`} />
           <select
             id="role-select"
+            aria-label="Switch role"
             className="role-select"
             value={role}
-            onChange={(e) => setRole(e.target.value)}
+            onChange={(event) => setRole(event.target.value)}
           >
             <option value="admin">Admin</option>
             <option value="viewer">Viewer</option>
@@ -33,13 +45,8 @@ export default function Header({ onMenuToggle }) {
           <ChevronDown size={14} className="role-chevron" />
         </div>
 
-        {role === 'viewer' && (
-          <div className="viewer-badge animate-fade">
-            Viewer Mode
-          </div>
-        )}
+        {role === 'viewer' && <div className="viewer-badge animate-fade">Viewer Mode</div>}
 
-        {/* Dark Mode Toggle */}
         <button
           className="theme-toggle"
           onClick={toggleDarkMode}
@@ -49,7 +56,6 @@ export default function Header({ onMenuToggle }) {
           {darkMode ? <Sun size={18} /> : <Moon size={18} />}
         </button>
 
-        {/* User Avatar */}
         <div className="user-avatar" title={role === 'admin' ? 'Admin User' : 'Viewer User'}>
           {role === 'admin' ? 'A' : 'V'}
         </div>

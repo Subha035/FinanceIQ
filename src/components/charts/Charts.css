@@ -1,5 +1,5 @@
 .chart-card {
-  background: var(--bg-card);
+  background: linear-gradient(145deg, var(--bg-card), var(--bg-surface));
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
   padding: 1.375rem;
@@ -29,6 +29,54 @@
 .chart-subtitle {
   font-size: 0.75rem;
   color: var(--text-muted);
+}
+
+.chart-period-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 30px;
+  padding: 0.2rem 0.4rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-full);
+  color: var(--text-muted);
+  background: var(--bg-elevated);
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+
+.pie-chart-wrap {
+  position: relative;
+}
+
+.pie-chart-total {
+  position: absolute;
+  top: 45%;
+  left: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  text-align: center;
+}
+
+.pie-chart-total span {
+  color: var(--text-muted);
+  font-size: 0.65rem;
+}
+
+.pie-chart-total strong {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  letter-spacing: -0.03em;
+  white-space: nowrap;
+}
+
+.chart-empty {
+  height: 260px;
+  padding: 2rem;
 }
 
 /* Custom Tooltip */

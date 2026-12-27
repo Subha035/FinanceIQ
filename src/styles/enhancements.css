@@ -1,0 +1,320 @@
+/* FinanceIQ visual refresh and shared planning components */
+:root {
+  --accent: #818cf8;
+  --accent-light: #a5b4fc;
+  --accent-dark: #6366f1;
+  --accent-glow: rgba(129, 140, 248, 0.18);
+  --success: #34d399;
+  --success-light: rgba(52, 211, 153, 0.14);
+  --danger: #fb7185;
+  --danger-light: rgba(251, 113, 133, 0.14);
+  --warning: #fbbf24;
+  --warning-light: rgba(251, 191, 36, 0.14);
+  --bg-base: #090b14;
+  --bg-surface: #10131f;
+  --bg-elevated: #171b2a;
+  --bg-hover: #202638;
+  --bg-card: #141927;
+  --border: rgba(255, 255, 255, 0.075);
+  --border-strong: rgba(255, 255, 255, 0.14);
+  --text-primary: #f3f5fb;
+  --text-secondary: #a2acbd;
+  --text-muted: #727e93;
+}
+
+[data-theme='light'] {
+  --bg-base: #f3f5fb;
+  --bg-surface: #ffffff;
+  --bg-elevated: #f7f8fc;
+  --bg-hover: #edf0f8;
+  --bg-card: #ffffff;
+  --border: rgba(22, 32, 51, 0.08);
+  --border-strong: rgba(22, 32, 51, 0.15);
+  --text-primary: #172033;
+  --text-secondary: #566174;
+  --text-muted: #8a94a6;
+  --accent-glow: rgba(99, 102, 241, 0.13);
+  --success: #059669;
+  --success-light: rgba(5, 150, 105, 0.1);
+  --danger: #e11d48;
+  --danger-light: rgba(225, 29, 72, 0.09);
+  --warning: #b45309;
+  --warning-light: rgba(180, 83, 9, 0.1);
+}
+
+/* Keep the viewer's emerald identity while retaining the new visual system. */
+[data-role='viewer'] {
+  --accent: #10b981;
+  --accent-light: #34d399;
+  --accent-dark: #059669;
+  --accent-glow: rgba(16, 185, 129, 0.15);
+}
+
+body {
+  background: var(--bg-base);
+}
+
+.layout-root {
+  background:
+    radial-gradient(ellipse at 85% -10%, rgba(99, 102, 241, 0.09), transparent 42%),
+    radial-gradient(ellipse at 10% 110%, rgba(16, 185, 129, 0.045), transparent 38%),
+    var(--bg-base);
+}
+
+.layout-content {
+  scrollbar-color: var(--border-strong) transparent;
+}
+
+.sidebar,
+.header {
+  background: var(--bg-surface);
+  background: color-mix(in srgb, var(--bg-surface) 90%, transparent);
+  backdrop-filter: blur(18px);
+}
+
+.sidebar {
+  box-shadow: 12px 0 40px rgba(0, 0, 0, 0.08);
+}
+
+.brand-icon {
+  background: linear-gradient(135deg, #a5b4fc, #6366f1 58%, #2dd4bf);
+  box-shadow: 0 5px 20px rgba(99, 102, 241, 0.28);
+}
+
+.nav-item {
+  position: relative;
+  font-weight: 500;
+}
+
+.nav-item svg {
+  flex-shrink: 0;
+}
+
+.nav-item--active {
+  background: linear-gradient(90deg, var(--accent-glow), transparent);
+  box-shadow: inset 3px 0 0 var(--accent-light);
+}
+
+.nav-item--active::after {
+  content: '';
+  position: absolute;
+  right: 0.75rem;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--accent-light);
+  box-shadow: 0 0 8px var(--accent-light);
+}
+
+.header-breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.header-breadcrumb > span:first-child {
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.header-breadcrumb strong {
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.breadcrumb-separator {
+  color: var(--text-muted);
+  font-weight: 400;
+}
+
+.btn {
+  border-radius: 10px;
+  font-weight: 600;
+}
+
+.btn-primary {
+  border: 1px solid transparent;
+  background: linear-gradient(135deg, var(--accent), var(--accent-dark));
+  box-shadow: 0 5px 20px var(--accent-glow);
+}
+
+.btn-primary:hover {
+  background: linear-gradient(135deg, var(--accent-light), var(--accent));
+  box-shadow: 0 7px 25px var(--accent-glow);
+}
+
+.btn-secondary {
+  background: var(--bg-elevated);
+}
+
+.btn-ghost:hover {
+  background: var(--bg-hover);
+}
+
+.input,
+.input-fancy {
+  border-radius: 10px;
+}
+
+.page-title {
+  font-size: 1.75rem;
+  font-weight: 700;
+}
+
+.page-subtitle {
+  line-height: 1.5;
+}
+
+.section-title {
+  color: var(--text-muted);
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+/* Shared progress bars used by budgets, goals, and dashboard snapshots. */
+.progress-track {
+  width: 100%;
+  height: 6px;
+  overflow: hidden;
+  border-radius: var(--radius-full);
+  background: var(--bg-hover);
+}
+
+.progress-track--large {
+  height: 9px;
+}
+
+.progress-track__fill {
+  height: 100%;
+  min-width: 0;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--accent-dark), var(--accent-light));
+  box-shadow: 0 0 12px var(--accent-glow);
+  transition: width 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.budget-hero--warning .progress-track__fill,
+.budget-category-card--warning .progress-track__fill {
+  background: linear-gradient(90deg, #d97706, var(--warning));
+}
+
+.budget-hero--over .progress-track__fill,
+.budget-category-card--over .progress-track__fill {
+  background: linear-gradient(90deg, #e11d48, var(--danger));
+}
+
+.budget-category-card--unbudgeted .progress-track__fill {
+  background: var(--text-muted);
+}
+
+.goal-card .progress-track__fill {
+  background: linear-gradient(90deg, var(--goal-color), color-mix(in srgb, var(--goal-color) 65%, white));
+  box-shadow: 0 0 12px color-mix(in srgb, var(--goal-color) 20%, transparent);
+}
+
+.goal-card--complete .progress-track__fill {
+  background: linear-gradient(90deg, #059669, var(--success));
+}
+
+.snapshot-card .progress-track__fill {
+  background: linear-gradient(90deg, var(--snapshot-color), color-mix(in srgb, var(--snapshot-color) 60%, white));
+}
+
+/* Modal chrome shared by transaction, budget, and goal dialogs. */
+.modal-header-left {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-width: 0;
+}
+
+.modal-icon-badge {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  flex-shrink: 0;
+  border-radius: var(--radius-md);
+  color: var(--accent-light);
+  background: var(--accent-glow);
+}
+
+.modal-close-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+  border-radius: var(--radius-sm);
+  color: var(--text-muted);
+  background: transparent;
+  transition: var(--transition);
+}
+
+.modal-close-btn:hover {
+  color: var(--text-primary);
+  background: var(--bg-hover);
+}
+
+.planning-modal .form-error-box,
+.goal-form .form-error-box,
+.goal-funds-form .form-error-box {
+  margin: 0;
+  padding: 0.65rem 0.75rem;
+  font-size: 0.75rem;
+}
+
+.planning-modal .modal-title,
+.goal-funds-modal .modal-title {
+  font-size: 1.2rem;
+}
+
+/* Keyboard and selection polish. */
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--accent-light);
+  outline-offset: 2px;
+}
+
+::selection {
+  color: var(--text-primary);
+  background: var(--accent-glow);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media (max-width: 600px) {
+  .page-title {
+    font-size: 1.5rem;
+  }
+  .header-breadcrumb > span:first-child,
+  .breadcrumb-separator {
+    display: none;
+  }
+  .planning-modal .modal-header,
+  .goal-funds-modal .modal-header {
+    padding: 1rem;
+  }
+  .planning-modal .modal-title,
+  .goal-funds-modal .modal-title {
+    font-size: 1.05rem;
+  }
+}

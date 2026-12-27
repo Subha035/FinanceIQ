@@ -1,7 +1,8 @@
-// Generate 60 mock transactions across the last 6 months
-const categories = ['Food & Dining', 'Transport', 'Shopping', 'Entertainment', 'Healthcare', 'Utilities', 'Rent', 'Education', 'Freelance Income', 'Salary', 'Investment Return', 'Gym & Fitness'];
-const incomeCategories = ['Salary', 'Freelance Income', 'Investment Return'];
-const expenseCategories = ['Food & Dining', 'Transport', 'Shopping', 'Entertainment', 'Healthcare', 'Utilities', 'Rent', 'Education', 'Gym & Fitness'];
+import { INCOME_CATEGORIES } from './categories';
+
+// Generate mock transactions across the last 6 months. Dates are relative to
+// today so the dashboard always has a useful current-month view.
+const now = new Date();
 
 const descriptions = {
   'Food & Dining': ['Dinner at Spice Kitchen', 'McDonald\'s', 'Grocery Store', 'Coffee at Brew & Co', 'Pizza Hut Order', 'Swiggy Order', 'Zomato Delivery'],
@@ -23,14 +24,20 @@ function randomBetween(min, max) {
 }
 
 function generateDate(monthsAgo, dayOfMonth) {
-  const d = new Date(2026, 3 - monthsAgo, dayOfMonth); // April 2026 base
-  return d.toISOString().split('T')[0];
+  const d = new Date(now.getFullYear(), now.getMonth() - monthsAgo, 1);
+  const lastDay = new Date(d.getFullYear(), d.getMonth() + 1, 0).getDate();
+  const maxDay = monthsAgo === 0 ? now.getDate() : lastDay;
+  d.setDate(Math.min(dayOfMonth, maxDay));
+  const year = d.getFullYear();
+  const month = String(d.getMonth() + 1).padStart(2, '0');
+  const day = String(d.getDate()).padStart(2, '0');
+  return `${year}-${month}-${day}`;
 }
 
 let idCounter = 1;
 
 function makeTransaction(category, monthsAgo) {
-  const isIncome = incomeCategories.includes(category);
+  const isIncome = INCOME_CATEGORIES.includes(category);
   const descArr = descriptions[category];
   const description = descArr[randomBetween(0, descArr.length - 1)];
   let amount;
