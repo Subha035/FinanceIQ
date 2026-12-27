@@ -1,23 +1,23 @@
 import React, { useMemo } from 'react';
 import useStore from '../store/useStore';
 import { getInsights, getMonthlyChartData } from '../utils/helpers';
+import PageHeader from '../components/layout/PageHeader';
 import InsightsPanel from '../components/insights/InsightsPanel';
 import MonthlyBarChart from '../components/charts/MonthlyBarChart';
 import './Pages.css';
 
 export default function Insights() {
-  const { transactions, role } = useStore();
+  const { transactions } = useStore();
   const insights = useMemo(() => getInsights(transactions), [transactions]);
   const monthlyData = useMemo(() => getMonthlyChartData(transactions), [transactions]);
 
   return (
-    <div className="page">
-      <div className="page-header">
-        <div>
-          <h1 className="page-title">Insights</h1>
-          <p className="page-subtitle">Smart observations about your spending habits</p>
-        </div>
-      </div>
+    <div className="page fx-page insights-page">
+      <PageHeader
+        eyebrow="SMART ANALYSIS"
+        title="Insights"
+        description="Understand your spending habits and find your next money move."
+      />
 
       {transactions.length === 0 ? (
         <div className="empty-state card">
@@ -29,11 +29,10 @@ export default function Insights() {
         </div>
       ) : (
         <>
-          <section style={{ marginBottom: '1.25rem' }}>
+          <section style={{ marginBottom: '20px' }}>
             <h2 className="section-title">Key Metrics</h2>
             <InsightsPanel insights={insights} />
           </section>
-
           <section>
             <h2 className="section-title">Monthly Trend</h2>
             <MonthlyBarChart data={monthlyData} />

@@ -7,7 +7,6 @@ import {
   ChevronRight,
   ShieldCheck,
   SlidersHorizontal,
-  Sparkles,
   WalletCards,
 } from 'lucide-react';
 import useStore from '../store/useStore';
@@ -20,6 +19,7 @@ import {
   shiftMonth,
 } from '../utils/helpers';
 import BudgetModal from '../components/budgets/BudgetModal';
+import PageHeader from '../components/layout/PageHeader';
 import './Budgets.css';
 
 const statusLabels = {
@@ -51,40 +51,27 @@ export default function Budgets() {
   const OverallStatusIcon = overview.status === 'on-track' ? CheckCircle2 : AlertTriangle;
 
   return (
-    <div className="page budgets-page">
-      <div className="page-header">
-        <div>
-          <p className="eyebrow"><Sparkles size={13} /> PLAN WITH CONFIDENCE</p>
-          <h1 className="page-title">Budgets</h1>
-          <p className="page-subtitle">Give every rupee a purpose and stay ahead of spending.</p>
-        </div>
-        <div className="page-actions budget-page-actions">
-          <div className="month-switcher">
-            <button type="button" onClick={() => setMonthKey((current) => shiftMonth(current, -1))} aria-label="Previous month">
-              <ChevronLeft size={16} />
-            </button>
-            <label className="month-switcher__input">
-              <CalendarDays size={15} />
-              <input
-                type="month"
-                value={monthKey}
-                onChange={(event) => event.target.value && setMonthKey(event.target.value)}
-                aria-label="Budget month"
-              />
-            </label>
-            <button type="button" onClick={() => setMonthKey((current) => shiftMonth(current, 1))} aria-label="Next month">
-              <ChevronRight size={16} />
-            </button>
-          </div>
-          {canEdit ? (
-            <button className="btn btn-primary btn-sm" onClick={() => setShowEditor(true)}>
-              <SlidersHorizontal size={15} /> Edit budgets
-            </button>
-          ) : (
-            <span className="read-only-badge">Read-only</span>
-          )}
-        </div>
-      </div>
+    <div className="page fx-page budgets-page">
+      <PageHeader
+        eyebrow="PLAN WITH CONFIDENCE"
+        title="Budgets"
+        description="Give every rupee a purpose and stay ahead of spending."
+        actions={
+          <>
+            <div className="month-switcher">
+              <button type="button" onClick={() => setMonthKey((current) => shiftMonth(current, -1))} aria-label="Previous month"><ChevronLeft size={16} /></button>
+              <label className="month-switcher__input">
+                <CalendarDays size={15} />
+                <input type="month" value={monthKey} onChange={(event) => event.target.value && setMonthKey(event.target.value)} aria-label="Budget month" />
+              </label>
+              <button type="button" onClick={() => setMonthKey((current) => shiftMonth(current, 1))} aria-label="Next month"><ChevronRight size={16} /></button>
+            </div>
+            {canEdit ? (
+              <button className="btn btn-primary btn-sm" onClick={() => setShowEditor(true)}><SlidersHorizontal size={15} /> Edit budgets</button>
+            ) : <span className="read-only-badge">Read-only</span>}
+          </>
+        }
+      />
 
       <section className={`budget-hero budget-hero--${overview.status}`}>
         <div className="budget-hero__glow" aria-hidden="true" />
