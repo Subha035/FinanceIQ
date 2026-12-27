@@ -4,6 +4,8 @@ import Layout from './components/layout/Layout';
 import Dashboard from './pages/Dashboard';
 import Transactions from './pages/Transactions';
 import Insights from './pages/Insights';
+import Budgets from './pages/Budgets';
+import Goals from './pages/Goals';
 
 export default function App() {
   return (
@@ -11,6 +13,8 @@ export default function App() {
       <Route path="/" element={<Layout />}>
         <Route index element={<Dashboard />} />
         <Route path="transactions" element={<Transactions />} />
+        <Route path="budgets" element={<Budgets />} />
+        <Route path="goals" element={<Goals />} />
         <Route path="insights" element={<Insights />} />
       </Route>
     </Routes>

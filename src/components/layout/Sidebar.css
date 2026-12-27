@@ -99,6 +99,7 @@
 .nav-item--active {
   background: var(--accent-glow);
   color: var(--accent-light);
+  font-weight: 600;
 }
 
 .nav-item--active svg {

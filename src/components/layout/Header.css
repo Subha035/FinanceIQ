@@ -36,7 +36,7 @@
 
 .header-breadcrumb {
   font-family: var(--font-display);
-  font-size: 1rem;
+  font-size: 0.9rem;
   font-weight: 600;
   color: var(--text-primary);
 }

@@ -1,20 +1,14 @@
 import React, { useState, useEffect } from 'react';
 import { createPortal } from 'react-dom';
-import { X, Plus, Type, Tag, Calendar, IndianRupee, Check } from 'lucide-react';
+import { X, Plus, Type, Tag, Calendar, Check } from 'lucide-react';
 import useStore from '../../store/useStore';
+import { ALL_CATEGORIES, INCOME_CATEGORIES } from '../../data/categories';
+import { toDateInputValue } from '../../utils/helpers';
 import './TransactionModal.css';
-
-const CATEGORIES = [
-  'Food & Dining', 'Transport', 'Shopping', 'Entertainment',
-  'Healthcare', 'Utilities', 'Rent', 'Education', 'Gym & Fitness',
-  'Salary', 'Freelance Income', 'Investment Return',
-];
-
-const INCOME_CATEGORIES = ['Salary', 'Freelance Income', 'Investment Return'];
 
 function getDefaultForm() {
   return {
-    date: new Date().toISOString().split('T')[0],
+    date: toDateInputValue(),
     description: '',
     category: 'Food & Dining',
     type: 'expense',
@@ -121,7 +115,7 @@ export default function TransactionModal({ transaction, onClose }) {
                   <Tag size={14} className="form-icon" /> Category
                 </label>
                 <select className="input-fancy" name="category" value={form.category} onChange={handleChange}>
-                  {CATEGORIES.map(c => <option key={c} value={c}>{c}</option>)}
+                  {ALL_CATEGORIES.map(c => <option key={c} value={c}>{c}</option>)}
                 </select>
               </div>
               <div className="form-group-fancy">

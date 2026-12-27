@@ -1,105 +1,115 @@
-# FinanceIQ — Finance Dashboard
+# FinanceIQ — Personal Finance Dashboard
 
-A premium, interactive **Finance Dashboard** built with React + Vite. Track income, expenses, and spending patterns with rich visualizations and role-based access control.
+A polished, interactive **Finance Dashboard** built with React + Vite. Track income, expenses, monthly budgets, and savings goals with rich visualizations and role-based access control.
 
----
-
-## 🚀 Quick Start
+## Quick Start
 
 ```bash
-# Install dependencies
 npm install
-
-# Start development server
 npm run dev
 ```
 
-Open [http://localhost:5173](http://localhost:5173) in your browser.
+Open the local URL shown by Vite (usually [http://localhost:5173](http://localhost:5173)).
 
----
-
-## ✨ Features
+## Features
 
 ### Dashboard Overview
-- **4 Summary Cards** — Total Balance, Monthly Income, Monthly Expenses, Savings Rate — each with MoM trend indicators
-- **Balance Trend Chart** — Area chart showing income vs expenses over the last 6 months (Recharts)
-- **Spending Breakdown** — Donut chart categorizing all-time expenses by category
-- **Monthly Bar Chart** — Side-by-side income, expense, and savings comparison
+- Four summary cards: Total Balance, Monthly Income, Monthly Expenses, and Savings Rate
+- Income vs expense area chart and monthly comparison bars for the last six months
+- Current-month spending breakdown with category percentages
+- Dashboard hero with quick actions, budget snapshot, goal spotlight, and recent activity
+- Responsive dark and light themes
 
 ### Transactions
-- **60+ mock transactions** pre-loaded across 6 months
-- **Search** — by description, category, or transaction ID
-- **Filter** — by type (income/expense), category, and date range
-- **Sort** — by date, amount, or category (ascending/descending)
-- **Export** — Download filtered transactions as CSV or JSON
+- 60+ realistic mock transactions across the last six months
+- Search by description, category, or transaction ID
+- Filter by type, category, and date range
+- Sort by date, amount, or category in either direction
+- Export filtered transactions as CSV or JSON
+- Admin-only add, edit, and delete workflows
+
+### Budgets
+- Editable monthly limits for every expense category
+- Month navigation with automatic spending calculations
+- Overall and category progress bars
+- Amber warnings at 80% of a limit and red overspending alerts
+- Remaining balance, percentage used, and daily allowance
+- Budget limits and progress are saved in `localStorage`
+
+### Savings Goals
+- Create, edit, and delete savings goals
+- Target amount, current savings, target date, icon, and accent color
+- Overall progress ring and per-goal progress bars
+- Suggested monthly contribution based on the target date
+- Add funds to a goal without creating an expense or changing your transaction balance
+- Goals and contributions are saved in `localStorage`
+
+### Insights
+- Highest spending category this month
+- Month-over-month expense change in percent and INR
+- Expense-to-income ratio with a health indicator
+- Top three all-time expense categories
 
 ### Role-Based UI (RBAC)
 | Feature | Viewer | Admin |
 |---|---|---|
-| View dashboard | ✅ | ✅ |
-| View transactions | ✅ | ✅ |
+| View dashboard and planning pages | ✅ | ✅ |
+| View and export transactions | ✅ | ✅ |
 | Add transaction | ❌ | ✅ |
 | Edit transaction | ❌ | ✅ |
 | Delete transaction | ❌ | ✅ |
+| Edit budgets | ❌ | ✅ |
+| Create/edit goals and add funds | ❌ | ✅ |
 
-Switch roles using the dropdown in the header (persisted to localStorage).
+Switch roles using the dropdown in the header. Role and theme preferences are persisted locally.
 
-### Insights
-- Highest spending category this month
-- Month-over-month expense change (% and ₹)
-- Expense-to-income ratio with health indicator
-- Top 3 all-time expense categories with visual bar
-
----
-
-## 🛠 Tech Stack
+## Tech Stack
 
 | Layer | Technology |
 |---|---|
 | Framework | React 18 + Vite |
 | Routing | React Router v6 |
-| State | Zustand (with persist middleware) |
+| State | Zustand with persist middleware |
 | Charts | Recharts |
 | Icons | Lucide React |
-| Styling | Vanilla CSS (CSS custom properties) |
-| Persistence | localStorage via Zustand |
+| Styling | Vanilla CSS with custom properties |
+| Persistence | `localStorage` via Zustand |
 
----
+## Project Structure
 
-## 🎨 Design Decisions
-
-- **CSS Custom Properties** for theming — dark/light mode toggle with zero JS overhead
-- **Zustand** chosen for its minimal boilerplate vs Redux, with built-in `persist` for localStorage
-- **Recharts** for its React-native composable API — easy to customize with custom tooltips
-- **Computed selectors** (`getFilteredTransactions`) keep filter logic in the store and out of components
-- **Role state** stored in Zustand + localStorage — survives page refresh
-- **All data is mock** — no backend needed; `mockData.js` generates realistic transactions with `Intl.NumberFormat` for INR formatting
-
----
-
-## 📁 Project Structure
-
-```
+```text
 src/
 ├── components/
-│   ├── layout/          # Sidebar, Header, Layout
-│   ├── cards/           # SummaryCard
-│   ├── charts/          # BalanceTrendChart, SpendingPieChart, MonthlyBarChart
-│   ├── transactions/    # TransactionTable, TransactionModal
-│   └── insights/        # InsightsPanel
-├── pages/               # Dashboard, Transactions, Insights
-├── store/               # useStore.js (Zustand)
-├── data/                # mockData.js
-├── utils/               # helpers.js (formatters, export, compute functions)
-└── styles/              # index.css (global design system)
+│   ├── budgets/            # Budget editor
+│   ├── cards/              # Summary cards
+│   ├── charts/             # Recharts visualizations
+│   ├── dashboard/          # Budget/goal snapshots and recent activity
+│   ├── goals/              # Goal and contribution dialogs
+│   ├── insights/
+│   ├── layout/
+│   └── transactions/
+├── data/
+│   ├── categories.js       # Categories, colors, and suggested budgets
+│   └── mockData.js
+├── pages/
+│   ├── Dashboard.jsx
+│   ├── Budgets.jsx
+│   ├── Goals.jsx
+│   ├── Insights.jsx
+│   └── Transactions.jsx
+├── store/
+│   └── useStore.js
+├── styles/
+│   ├── index.css
+│   └── enhancements.css
+└── utils/
+    └── helpers.js
 ```
 
----
+## Verification
 
-## 🌙 Optional Enhancements (All Implemented)
+```bash
+npm run build
+```
 
-- ✅ **Dark Mode** — toggle in header, CSS variable–based
-- ✅ **LocalStorage Persistence** — transactions, role, and theme survive refresh
-- ✅ **Export (CSV & JSON)** — on Transactions page, exports filtered results
-- ✅ **Animations** — fade-in, slide-in, hover lifts throughout
-- ✅ **Fully Responsive** — collapsible sidebar, stacked layouts on mobile
+The app uses mock data by default. Dates are generated relative to the current month so the dashboard remains useful over time. All data stays in the browser; no backend or credentials are required.
