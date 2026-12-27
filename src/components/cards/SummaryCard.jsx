@@ -20,24 +20,24 @@ export default function SummaryCard({
 
   return (
     <div
-      className="summary-card animate-fade"
-      style={{ '--card-color': color, animationDelay: `${index * 0.06}s` }}
+      className="fx-metric-card animate-fade"
+      style={{ '--metric-color': color, animationDelay: `${index * 0.06}s` }}
     >
-      <div className="summary-card__header">
-        <span className="summary-card__title">{title}</span>
-        <div className="summary-card__icon" style={{ '--card-color': color }}>
-          {Icon && <Icon size={18} />}
-        </div>
+      <div className="fx-metric-card__top">
+        <span className="fx-metric-card__title">{title}</span>
+        <span className="fx-metric-card__icon">{Icon && <Icon size={18} />}</span>
       </div>
-      <div className="summary-card__value">{value}</div>
-      {change !== undefined ? (
-        <div className={`summary-card__change summary-card__change--${changeClass}`}>
-          <TrendIcon size={13} />
-          <span>{Math.abs(change)}% {changeLabel}</span>
-        </div>
-      ) : (
-        <div className="summary-card__footer">{footer}</div>
-      )}
+      <div className="fx-metric-card__value">{value}</div>
+      <div className="fx-metric-card__bottom">
+        {change !== undefined ? (
+          <span className={`fx-metric-card__change fx-metric-card__change--${changeClass}`}>
+            <TrendIcon size={13} /> {Math.abs(change)}% <small>{changeLabel}</small>
+          </span>
+        ) : (
+          <span className="fx-metric-card__footer">{footer}</span>
+        )}
+        <span className="fx-metric-card__dot" />
+      </div>
     </div>
   );
 }

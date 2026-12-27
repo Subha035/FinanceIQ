@@ -1,6 +1,6 @@
 # FinanceIQ — Personal Finance Dashboard
 
-A polished, interactive **Finance Dashboard** built with React + Vite. Track income, expenses, monthly budgets, and savings goals with rich visualizations and role-based access control.
+A polished **Aurora interface** for the FinanceIQ dashboard, built with React + Vite. Track income, expenses, monthly budgets, and savings goals with rich visualizations, a completely redesigned responsive shell, and role-based access control.
 
 ## Quick Start
 
@@ -86,7 +86,7 @@ src/
 │   ├── dashboard/          # Budget/goal snapshots and recent activity
 │   ├── goals/              # Goal and contribution dialogs
 │   ├── insights/
-│   ├── layout/
+│   ├── layout/             # Aurora shell, navigation, and shared headers
 │   └── transactions/
 ├── data/
 │   ├── categories.js       # Categories, colors, and suggested budgets
@@ -101,7 +101,8 @@ src/
 │   └── useStore.js
 ├── styles/
 │   ├── index.css
-│   └── enhancements.css
+│   ├── enhancements.css
+│   └── interface.css       # Aurora design tokens and cross-page styling
 └── utils/
     └── helpers.js
 ```

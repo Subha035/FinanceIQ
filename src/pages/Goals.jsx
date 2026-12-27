@@ -12,7 +12,6 @@ import {
   Plane,
   Plus,
   Shield,
-  Sparkles,
   Target,
   Trash2,
   Trophy,
@@ -27,6 +26,7 @@ import {
 } from '../utils/helpers';
 import GoalFormModal from '../components/goals/GoalFormModal';
 import GoalFundsModal from '../components/goals/GoalFundsModal';
+import PageHeader from '../components/layout/PageHeader';
 import './Goals.css';
 
 const goalIcons = {
@@ -78,23 +78,15 @@ export default function Goals() {
   };
 
   return (
-    <div className="page goals-page">
-      <div className="page-header">
-        <div>
-          <p className="eyebrow"><Sparkles size={13} /> MAKE ROOM FOR WHAT MATTERS</p>
-          <h1 className="page-title">Savings goals</h1>
-          <p className="page-subtitle">Small contributions today. Meaningful moments tomorrow.</p>
-        </div>
-        <div className="page-actions">
-          {canEdit ? (
-            <button className="btn btn-primary btn-sm" onClick={() => setShowForm(true)}>
-              <Plus size={15} /> New goal
-            </button>
-          ) : (
-            <span className="read-only-badge">Read-only</span>
-          )}
-        </div>
-      </div>
+    <div className="page fx-page goals-page">
+      <PageHeader
+        eyebrow="MAKE ROOM FOR WHAT MATTERS"
+        title="Savings goals"
+        description="Small contributions today. Meaningful moments tomorrow."
+        actions={canEdit ? (
+          <button className="btn btn-primary btn-sm" onClick={() => setShowForm(true)}><Plus size={15} /> New goal</button>
+        ) : <span className="read-only-badge">Read-only</span>}
+      />
 
       <section className="goals-hero">
         <div className="goals-hero__orb goals-hero__orb--one" aria-hidden="true" />
